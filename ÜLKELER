@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="gray-dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SineKatalog - HD Film İzle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: { cinema: { accent: '#e50914', accentHover: '#f40612' } }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, html[data-theme="dark"] { --bg-main: #121216; --bg-surface: #1c1c22; --bg-elevated: #26262e; --border-card: #6b7280; --border-subtle: #4b5563; --text-primary: #38bdf8; --text-secondary: #60a5fa; --text-muted: #7dd3fc; --scroll-track: #121216; --scroll-thumb: #6b7280; }
+        html[data-theme="light"] { --bg-main: #e5e7eb; --bg-surface: #f3f4f6; --bg-elevated: #d1d5db; --border-card: #6b7280; --border-subtle: #9ca3af; --text-primary: #1d4ed8; --text-secondary: #2563eb; --text-muted: #3b82f6; --scroll-track: #e5e7eb; --scroll-thumb: #6b7280; }
+        html[data-theme="navy"] { --bg-main: #0b1120; --bg-surface: #131c31; --bg-elevated: #1e293b; --border-card: #3b82f6; --border-subtle: #1e3a8a; --text-primary: #93c5fd; --text-secondary: #60a5fa; --text-muted: #38bdf8; --scroll-track: #0b1120; --scroll-thumb: #2563eb; }
+        html[data-theme="emerald"] { --bg-main: #071915; --bg-surface: #0d2b24; --bg-elevated: #134e4a; --border-card: #10b981; --border-subtle: #065f46; --text-primary: #6ee7b7; --text-secondary: #34d399; --text-muted: #a7f3d0; --scroll-track: #071915; --scroll-thumb: #059669; }
+        html[data-theme="purple"] { --bg-main: #130b20; --bg-surface: #1f1433; --bg-elevated: #2e1c4a; --border-card: #a855f7; --border-subtle: #581c87; --text-primary: #d8b4fe; --text-secondary: #c084fc; --text-muted: #e9d5ff; --scroll-track: #130b20; --scroll-thumb: #9333ea; }
+        html[data-theme="amber"] { --bg-main: #18130a; --bg-surface: #261e10; --bg-elevated: #3a2d16; --border-card: #f59e0b; --border-subtle: #78350f; --text-primary: #fcd34d; --text-secondary: #fbbf24; --text-muted: #fde68a; --scroll-track: #18130a; --scroll-thumb: #d97706; }
+        html[data-theme="rose"] { --bg-main: #1a0b12; --bg-surface: #2b121e; --bg-elevated: #401a2c; --border-card: #f43f5e; --border-subtle: #881337; --text-primary: #fda4af; --text-secondary: #fb7185; --text-muted: #fecdd3; --scroll-track: #1a0b12; --scroll-thumb: #e11d48; }
+        html[data-theme="cyan"] { --bg-main: #08181f; --bg-surface: #0f2933; --bg-elevated: #163b47; --border-card: #06b6d4; --border-subtle: #155e75; --text-primary: #67e8f9; --text-secondary: #22d3ee; --text-muted: #a5f3fc; --scroll-track: #08181f; --scroll-thumb: #0891b2; }
+        html[data-theme="gray-light"] { --bg-main: #f3f4f6; --bg-surface: #ffffff; --bg-elevated: #e5e7eb; --border-card: #9ca3af; --border-subtle: #d1d5db; --text-primary: #1f2937; --text-secondary: #4b5563; --text-muted: #6b7280; --scroll-track: #f3f4f6; --scroll-thumb: #9ca3af; }
+        html[data-theme="gray-dark"] { --bg-main: #1f2937; --bg-surface: #374151; --bg-elevated: #4b5563; --border-card: #9ca3af; --border-subtle: #6b7280; --text-primary: #f9fafb; --text-secondary: #d1d5db; --text-muted: #9ca3af; --scroll-track: #1f2937; --scroll-thumb: #6b7280; }
+        html[data-theme="blue-light"] { --bg-main: #eff6ff; --bg-surface: #dbeafe; --bg-elevated: #bfdbfe; --border-card: #60a5fa; --border-subtle: #93c5fd; --text-primary: #1e3a8a; --text-secondary: #1d4ed8; --text-muted: #2563eb; --scroll-track: #eff6ff; --scroll-thumb: #60a5fa; }
+        html[data-theme="blue-dark"] { --bg-main: #0c192c; --bg-surface: #132847; --bg-elevated: #1b3863; --border-card: #3b82f6; --border-subtle: #1d4ed8; --text-primary: #dbeafe; --text-secondary: #93c5fd; --text-muted: #60a5fa; --scroll-track: #0c192c; --scroll-thumb: #3b82f6; }
+        html[data-theme="yellow-light"] { --bg-main: #fefce8; --bg-surface: #fef9c3; --bg-elevated: #fef08a; --border-card: #eab308; --border-subtle: #fde047; --text-primary: #713f12; --text-secondary: #854d0e; --text-muted: #a16207; --scroll-track: #fefce8; --scroll-thumb: #eab308; }
+        html[data-theme="yellow-dark"] { --bg-main: #291d04; --bg-surface: #3d2b06; --bg-elevated: #543b09; --border-card: #eab308; --border-subtle: #a16207; --text-primary: #fef08a; --text-secondary: #facc15; --text-muted: #fde047; --scroll-track: #291d04; --scroll-thumb: #ca8a04; }
+        ::-webkit-scrollbar { width: 8px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--scroll-track); }
+        ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #e50914; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body style="background-color: var(--bg-main); color: var(--text-primary);" class="font-sans antialiased min-h-screen flex flex-col selection:bg-cinema-accent selection:text-white transition-colors duration-200">
+    <header style="background-color: var(--bg-main); border-color: var(--border-subtle);" class="sticky top-0 z-40 backdrop-blur-md border-b transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-2 gap-2">
+                <a href="#" onclick="resetToRoot(); return false;" class="flex items-center gap-1.5 group">
+                    <div class="w-6 h-6 rounded-md bg-gradient-to-br from-cinema-accent to-red-800 flex items-center justify-center shadow-sm shadow-red-600/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-play text-white text-[10px] ml-0.5"></i>
+                    </div>
+                    <span style="color: var(--text-primary);" class="text-sm font-bold tracking-tight">SİNE<span class="text-cinema-accent">KATALOG</span></span>
+                </a>
+
+                <div class="flex items-center justify-center">
+                    <button type="button" id="themeToggleBtn" onclick="toggleTheme()" style="background-color: var(--bg-surface); border-color: var(--border-card); color: var(--text-primary);" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md border text-[11px] font-semibold hover:border-cinema-accent transition-all cursor-pointer shadow-sm">
+                        <i id="themeIcon" class="fa-solid fa-sliders text-[11px]"></i>
+                        <span id="themeLabel">Tema: Koyu Gri (10/14)</span>
+                    </button>
+                </div>
+
+                <div class="relative w-full md:w-64 lg:w-72">
+                    <div class="absolute inset-y-0 left-0 pl-2.5 flex items-center pointer-events-none">
+                        <i style="color: var(--text-secondary);" class="fa-solid fa-magnifying-glass text-[11px]"></i>
+                    </div>
+                    <input type="text" id="searchInput" placeholder="Film veya alt kart ara..." style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-primary);" class="w-full border text-xs rounded-md pl-8 pr-7 py-1 focus:outline-none focus:border-cinema-accent focus:ring-1 focus:ring-cinema-accent transition-all placeholder-current placeholder-opacity-60">
+                    <button type="button" id="clearSearchBtn" onclick="clearSearch()" style="color: var(--text-secondary);" class="hidden absolute inset-y-0 right-0 pr-2 flex items-center hover:text-cinema-accent" title="Aramayı Temizle">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
+        <div style="border-color: var(--border-subtle);" class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2.5 border-b">
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="backToParentBtn" onclick="goBackFromSubCards()" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-md bg-cinema-accent hover:bg-cinema-accentHover text-white text-xs font-semibold transition-colors cursor-pointer">
+                    <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    <span>Geri</span>
+                </button>
+                <span class="w-1.5 h-5 bg-cinema-accent rounded-full"></span>
+                <h1 id="activeCategoryTitle" style="color: var(--text-primary);" class="text-lg sm:text-xl font-bold">Tüm Filmler</h1>
+            </div>
+            <span id="movieCountBadge" style="background-color: var(--bg-surface); border-color: var(--border-card); color: var(--text-secondary);" class="text-xs font-semibold px-3 py-1 rounded-lg border">0 Film Listeleniyor</span>
+        </div>
+
+        <div id="gridWrapper" class="pb-2">
+            <div id="moviesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-10 gap-2.5"></div>
+        </div>
+
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 text-center">
+            <div style="background-color: var(--bg-surface); border-color: var(--border-card); color: var(--text-secondary);" class="w-16 h-16 rounded-2xl border flex items-center justify-center mb-4">
+                <i class="fa-solid fa-film text-2xl"></i>
+            </div>
+            <h3 style="color: var(--text-primary);" class="text-lg font-semibold mb-1">Aradığınız kriterde film bulunamadı</h3>
+            <p style="color: var(--text-secondary);" class="text-sm max-w-md mb-5">Farklı bir film veya alt kart adı arayabilir ya da tüm listeyi görüntüleyebilirsiniz.</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2.5 bg-cinema-accent hover:bg-cinema-accentHover text-white text-sm font-semibold rounded-xl transition-colors">Tüm Filmleri Göster</button>
+        </div>
+    </main>
+
+    <footer style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);" class="border-t mt-10 transition-colors duration-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <p>© 2026 SineKatalog. Tüm hakları saklıdır.</p>
+            <p style="color: var(--text-muted);">Film başlıklarını, afiş resim URL'lerini ve alt kart bağlantılarını kod içerisinden kolayca düzenleyebilirsiniz.</p>
+        </div>
+    </footer>
+
+    <script>
+        const MOVIES_DATA = [
+            {
+                "id": "madein-cayna",
+                "title": "MADEİN CAYNA",
+                "img": "https://i.ytimg.com/vi/7wLhJ7q7By4/hqdefault.jpg",
+                "altKartlar": [
+                    {
+                        "title": "MADEİN CAYNA",
+                        "img": "https://i.ytimg.com/vi/7wLhJ7q7By4/hqdefault.jpg",
+                        "urls": [
+                            "https://www.youtube.com/watch?v=7wLhJ7q7By4"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const THEMES = [
+            { id: "dark", label: "Koyu", icon: "fa-moon" },
+            { id: "light", label: "Açık", icon: "fa-sun" },
+            { id: "navy", label: "Gece Mavisi", icon: "fa-water" },
+            { id: "emerald", label: "Zümrüt", icon: "fa-leaf" },
+            { id: "purple", label: "Mor", icon: "fa-wand-magic-sparkles" },
+            { id: "amber", label: "Kehribar", icon: "fa-fire" },
+            { id: "rose", label: "Bordo", icon: "fa-heart" },
+            { id: "cyan", label: "Turkuaz", icon: "fa-droplet" },
+            { id: "gray-light", label: "Açık Gri", icon: "fa-circle-half-stroke" },
+            { id: "gray-dark", label: "Koyu Gri", icon: "fa-sliders" },
+            { id: "blue-light", label: "Açık Mavi", icon: "fa-cloud-sun" },
+            { id: "blue-dark", label: "Koyu Mavi", icon: "fa-anchor" },
+            { id: "yellow-light", label: "Açık Sarı", icon: "fa-lightbulb" },
+            { id: "yellow-dark", label: "Koyu Sarı", icon: "fa-crown" }
+        ];
+
+        const THEME_STORAGE_KEY = "sinekatalog_theme";
+        let searchQuery = "";
+        let currentThemeIndex = 9;
+        let activeParentIndex = null;
+
+        const moviesGridEl = document.getElementById("moviesGrid");
+        const gridWrapperEl = document.getElementById("gridWrapper");
+        const backToParentBtnEl = document.getElementById("backToParentBtn");
+        const activeCategoryTitleEl = document.getElementById("activeCategoryTitle");
+        const movieCountBadgeEl = document.getElementById("movieCountBadge");
+        const emptyStateEl = document.getElementById("emptyState");
+        const searchInputEl = document.getElementById("searchInput");
+        const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+        const themeIconEl = document.getElementById("themeIcon");
+        const themeLabelEl = document.getElementById("themeLabel");
+
+        function applyTheme(themeId) {
+            const index = THEMES.findIndex(t => t.id === themeId);
+            currentThemeIndex = index !== -1 ? index : 9;
+            const activeTheme = THEMES[currentThemeIndex];
+            document.documentElement.setAttribute("data-theme", activeTheme.id);
+            themeIconEl.className = `fa-solid ${activeTheme.icon} text-[11px]`;
+            themeLabelEl.textContent = `Tema: ${activeTheme.label} (${currentThemeIndex + 1}/${THEMES.length})`;
+            try { localStorage.setItem(THEME_STORAGE_KEY, activeTheme.id); } catch (e) {}
+        }
+
+        function toggleTheme() {
+            applyTheme(THEMES[(currentThemeIndex + 1) % THEMES.length].id);
+        }
+
+        function trNormalize(str) {
+            return (str || "").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        }
+
+        function escapeHtml(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function getMovieUrls(movie) {
+            if (Array.isArray(movie.urls)) return movie.urls.map(u => String(u || "").trim()).filter(Boolean).slice(0, 3);
+            const single = String(movie.url || "").trim();
+            return single ? [single] : [];
+        }
+
+        function getSubCards(movie) {
+            return Array.isArray(movie.altKartlar) ? movie.altKartlar : Array.isArray(movie.bolumler) ? movie.bolumler : [];
+        }
+
+        function resolveImageUrl(movie) {
+            const rawImg = movie.image || movie.img || "";
+            if (!rawImg) return "https://placehold.co/400x600/374151/93c5fd?text=Afi%C5%9F+Yok";
+            if (/^(https?:|data:|blob:)/i.test(rawImg)) return rawImg;
+            return rawImg.split("/").map(part => encodeURIComponent(part)).join("/");
+        }
+
+        function openUrl(url) {
+            const cleanUrl = String(url || "").trim();
+            if (!/^https?:\/\//i.test(cleanUrl)) return;
+            window.open(cleanUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function openSubCards(rootIndex) {
+            activeParentIndex = rootIndex;
+            renderMovies();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goBackFromSubCards() {
+            activeParentIndex = null;
+            renderMovies();
+        }
+
+        function resetToRoot() {
+            activeParentIndex = null;
+            renderMovies();
+        }
+
+        function clearSearch() {
+            searchInputEl.value = "";
+            searchQuery = "";
+            clearSearchBtnEl.classList.add("hidden");
+            renderMovies();
+        }
+
+        function resetFilters() {
+            clearSearch();
+            resetToRoot();
+        }
+
+        function createCardElement(movie, onCardClick, subCount = 0, urls = []) {
+            const cardEl = document.createElement("div");
+            cardEl.style.backgroundColor = "var(--bg-surface)";
+            cardEl.style.borderColor = "var(--border-card)";
+            cardEl.className = "group relative rounded-lg overflow-hidden border hover:border-cinema-accent focus-within:border-cinema-accent transition-all duration-300 hover:-translate-y-0.5 flex flex-col cursor-pointer";
+            cardEl.onclick = onCardClick;
+
+            const resolvedImg = resolveImageUrl(movie);
+            const safeTitle = escapeHtml(movie.title);
+            const badgeHtml = subCount > 0
+                ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-white text-[9px] font-bold flex items-center gap-1"><i class="fa-solid fa-layer-group text-[8px]"></i>${subCount}</span>`
+                : "";
+
+            const multiUrlHtml = urls.length > 1
+                ? `<div class="mt-1.5 flex items-center gap-1" data-url-buttons="true">${
+                    urls.map((url, idx) => `
+                        <button type="button" data-url="${escapeHtml(url)}" style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);" class="flex-1 py-0.5 rounded border text-[10px] font-bold hover:bg-cinema-accent hover:border-cinema-accent hover:text-white transition-colors cursor-pointer" title="Kaynak ${idx + 1}">${idx + 1}</button>
+                    `).join("")
+                }</div>`
+                : "";
+
+            cardEl.innerHTML = `
+                <div style="background-color: var(--bg-elevated);" class="relative aspect-[16/10] w-full overflow-hidden">
+                    <img src="${escapeHtml(resolvedImg)}" alt="${safeTitle}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/400x600/374151/93c5fd?text=Afi%C5%9F+Yok';" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                    ${badgeHtml}
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div class="w-8 h-8 rounded-full bg-cinema-accent text-white flex items-center justify-center shadow-lg shadow-red-600/40 transform scale-75 group-hover:scale-100 transition-transform duration-300">
+                            <i class="fa-solid ${subCount > 0 ? "fa-layer-group" : "fa-play"} text-xs ${subCount > 0 ? "" : "ml-0.5"}"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-2 flex flex-col flex-grow justify-between">
+                    <h3 style="color: var(--text-primary);" class="text-[11px] font-bold group-hover:text-cinema-accent transition-colors line-clamp-2 leading-tight" title="${safeTitle}">${safeTitle}</h3>
+                    ${multiUrlHtml}
+                </div>
+            `;
+
+            cardEl.querySelectorAll("[data-url-buttons] button").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    openUrl(btn.getAttribute("data-url"));
+                });
+            });
+
+            return cardEl;
+        }
+
+        function renderMovies() {
+            const normSearch = trNormalize(searchQuery);
+
+            if (activeParentIndex !== null && MOVIES_DATA[activeParentIndex]) {
+                const parentMovie = MOVIES_DATA[activeParentIndex];
+                const allSubCards = getSubCards(parentMovie);
+                const subCards = allSubCards.filter(sub => !normSearch || trNormalize(sub.title).includes(normSearch));
+
+                backToParentBtnEl.classList.remove("hidden");
+                backToParentBtnEl.classList.add("inline-flex");
+                activeCategoryTitleEl.textContent = `${parentMovie.title} — Alt Kartlar`;
+                movieCountBadgeEl.textContent = `${subCards.length} Alt Kart`;
+                moviesGridEl.innerHTML = "";
+
+                if (subCards.length === 0) {
+                    gridWrapperEl.classList.add("hidden");
+                    emptyStateEl.classList.remove("hidden");
+                    emptyStateEl.classList.add("flex");
+                    return;
+                }
+
+                gridWrapperEl.classList.remove("hidden");
+                emptyStateEl.classList.add("hidden");
+                emptyStateEl.classList.remove("flex");
+
+                subCards.forEach(subMovie => {
+                    const urls = getMovieUrls(subMovie);
+                    moviesGridEl.appendChild(createCardElement(subMovie, () => {
+                        if (urls[0]) openUrl(urls[0]);
+                    }, 0, urls));
+                });
+                return;
+            }
+
+            backToParentBtnEl.classList.add("hidden");
+            backToParentBtnEl.classList.remove("inline-flex");
+            activeCategoryTitleEl.textContent = "Tüm Filmler";
+
+            const filteredEntries = MOVIES_DATA
+                .map((movie, rootIndex) => ({ movie, rootIndex }))
+                .filter(({ movie }) => {
+                    const subCards = getSubCards(movie);
+                    const matchesTitle = trNormalize(movie.title).includes(normSearch);
+                    const matchesSubTitle = subCards.some(s => trNormalize(s.title).includes(normSearch));
+                    return !normSearch || matchesTitle || matchesSubTitle;
+                });
+
+            movieCountBadgeEl.textContent = `${filteredEntries.length} Film Listeleniyor`;
+            moviesGridEl.innerHTML = "";
+
+            if (filteredEntries.length === 0) {
+                gridWrapperEl.classList.add("hidden");
+                emptyStateEl.classList.remove("hidden");
+                emptyStateEl.classList.add("flex");
+                return;
+            }
+
+            gridWrapperEl.classList.remove("hidden");
+            emptyStateEl.classList.add("hidden");
+            emptyStateEl.classList.remove("flex");
+
+            filteredEntries.forEach(({ movie, rootIndex }) => {
+                const subCards = getSubCards(movie);
+                const urls = getMovieUrls(movie);
+                moviesGridEl.appendChild(createCardElement(movie, () => {
+                    if (subCards.length > 0) openSubCards(rootIndex);
+                    else if (urls[0]) openUrl(urls[0]);
+                }, subCards.length, urls));
+            });
+        }
+
+        searchInputEl.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            clearSearchBtnEl.classList.toggle("hidden", searchQuery.length === 0);
+            renderMovies();
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            let savedTheme = "gray-dark";
+            try { savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "gray-dark"; } catch (e) {}
+            applyTheme(savedTheme);
+            renderMovies();
+        });
+    </script>
+</body>
+</html>
